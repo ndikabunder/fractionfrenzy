@@ -1,0 +1,324 @@
+{
+  "tui": {
+    "name": "Fraction Frenzy UI",
+    "version": "2.0.0",
+    "description": "Terminal User Interface configuration for 'Fraction Frenzy' — a Phaser 3 puzzle game where players merge fraction blocks to form whole numbers. Features power-ups, combo system, wildcard blocks, achievements, bonus events, and responsive dual-mode layout.",
+    "transactions": {
+      "items": [],
+      "singleSelection": true,
+      "allowUndoRedo": true
+    },
+    "projectTemplates": {
+      "defaultTemplate": "phaser3-web",
+      "available": [
+        "phaser3-web",
+        "phaser3-electron",
+        "node-cli"
+      ]
+    },
+    "styling": {
+      "use256Colors": true,
+      "theme": "default-dark",
+      "effectsEnabled": true,
+      "accentColor": "#ff6600",
+      "uiFont": "monospace"
+    },
+    "scenes": [
+      {
+        "name": "Boot",
+        "description": "Initialize core services (audio, registry, game config)."
+      },
+      {
+        "name": "Preload",
+        "description": "Load assets and display loading progress."
+      },
+      {
+        "name": "MainMenu",
+        "description": "Main menu with Play, Settings, and High Scores options."
+      },
+      {
+        "name": "Tutorial",
+        "description": "Hands-on interactive tutorial (mini gameplay) shown before starting the game."
+      },
+      {
+        "name": "Game",
+        "description": "Core gameplay scene with falling blocks, fraction mechanics, power-ups, combo system, wildcard blocks, bonus events, column lock, and achievements."
+      }
+    ],
+    "phases": [
+      {
+        "phase": "Phase 1: Project Setup & Infrastructure",
+        "priority": "high",
+        "tasks": [
+          "Initialize Phaser 3 project (index.html, main.js, asset folders)",
+          "Create basic scene structure (Boot, Preload, MainMenu, Tutorial, Game)",
+          "Configure physics system (Arcade Physics for movement and collision)"
+        ],
+        "notes": [
+          "Use colored rectangles for placeholders.",
+          "Test solid colored blocks before fraction visuals."
+        ]
+      },
+      {
+        "phase": "Phase 2: Block Mechanics Foundation",
+        "priority": "high",
+        "tasks": [
+          "Implement falling block system",
+          "Add horizontal block movement (left/right arrow keys)",
+          "Implement block locking mechanism (bottom or block collision)",
+          "Create block spawner (random initial values 1-4)"
+        ],
+        "notes": [
+          "Use 65x65px colored blocks as game pieces (scaled dynamically for responsive layout).",
+          "Lock positions to an invisible grid (6x10 layout) with CELL calculated per orientation."
+        ]
+      },
+      {
+        "phase": "Phase 3: Fraction Logic System",
+        "priority": "high",
+        "tasks": [
+          "Build Fraction.js helper class (add, simplify, toMixedNumber)",
+          "Integrate fraction values with blocks (text overlay)",
+          "Implement fraction addition logic (sum on vertical collision)",
+          "Add mixed number conversion (e.g. 5/4 to 1 1/4)",
+          "Implement denominator family grouping for intuitive mental math",
+          "Add complementary spawn bias (35% chance helpful piece)",
+          "Cap numerator by level for easier fractions early game"
+        ],
+        "notes": [
+          "Test Fraction.js independently before integration.",
+          "Denominator families: L1=[2,4], L2=[2,3,6], L3=[2,4,8], L4=[2,3,4,6], L5+=[2,3,4,5,6,8,10].",
+          "Numerator capped at 50-100% of denom based on level.",
+          "Smart spawn: 35% chance to spawn complement of existing stack."
+        ]
+      },
+      {
+        "phase": "Phase 4: Collision & Gameplay Mechanics",
+        "priority": "high",
+        "tasks": [
+          "Detect vertical block collisions",
+          "Implement fraction exact-match logic (calculate contiguous stack sum)",
+          "Handle integer formation (remove blocks on perfect match, award points)",
+          "Manage overflow fractions (blocks stay stacked physically if sum > 1)",
+          "Implement game over condition (blocks reach top)",
+          "Implement wildcard block system (★ block, level 3+, 8% chance)",
+          "Implement column lock system (level 9+, locks 1 column for 5 blocks)"
+        ],
+        "notes": [
+          "Score = (integer value) * 10 * blocks cleared * level * combo * bonus.",
+          "Wildcard block auto-becomes the fraction needed to complete integer.",
+          "Column lock: random non-center column, visual red overlay + ✕ marker."
+        ]
+      },
+      {
+        "phase": "Phase 5: Visual Feedback & Effects",
+        "priority": "medium",
+        "tasks": [
+          "Create fraction visualization system (procedural pie charts)",
+          "Add successful merge effects (particle burst + sound)",
+          "Implement incorrect merge feedback (screen shake + error SFX ONLY on overflow)",
+          "Design active stack visuals (golden outline + sum label for active stacks)",
+          "Add progress bar under each stack (color-coded: blue→gold→green)"
+        ],
+        "notes": [
+          "Use Phaser Graphics for pie placeholders.",
+          "Progress bar shows how close stack is to 1 (visual aid for non-math players).",
+          "Bar hidden if it would overflow grid bottom boundary."
+        ]
+      },
+      {
+        "phase": "Phase 6: Progression & Difficulty",
+        "priority": "medium",
+        "tasks": [
+          "Build level manager (increase fall speed every 6 lines cleared)",
+          "Implement fraction complexity scaling (Level 1-6+ with family grouping)",
+          "Add line clear counter",
+          "Create bonus system (multiple line clear multipliers)",
+          "Implement combo timer system (level 4+, 3s window, x1.5/x2 multiplier)",
+          "Implement bonus multiplier event (every 35-50s, x3 score for 10s)"
+        ],
+        "notes": [
+          "Start speed = 160px/s, increase by 25px/s per level.",
+          "Combo: 2nd clear in 3s = x1.5, 3rd+ = x2. Visual '🔥 COMBO' text.",
+          "Bonus event: '⚡ BONUS ×3 ⚡' appears inside grid top, pulses red."
+        ]
+      },
+      {
+        "phase": "Phase 7: User Interface Systems",
+        "priority": "medium",
+        "tasks": [
+          "Design persistent HUD (score, level, lines, next block preview)",
+          "Implement start/restart screens (Main menu, Modal Game Over overlay)",
+          "Add tutorial scene shown before starting the game",
+          "Implement sound/music controls (SFX and BGM loaded and played)",
+          "Implement power-up system (Hammer, Freeze, Shuffle, Sniper)",
+          "Implement achievement system (10 achievements, localStorage)",
+          "Add power-up tutorial notification on first acquisition"
+        ],
+        "notes": [
+          "Power-ups awarded every 5 clears. Keys 1-4 on desktop, tap icons on mobile.",
+          "Hammer: destroy highest block. Freeze: pause gravity 5s. Shuffle: randomize grid. Sniper: next block = complement.",
+          "Achievements: First Clear, Stacker(5), Fraction Master(15), Unstoppable(30), Combo Starter, Combo King, Halfway There(L5), Veteran(L10), High Scorer(500), Score Legend(2000).",
+          "First-time power-up popup shows name + description + how to use."
+        ]
+      },
+      {
+        "phase": "Phase 8: Polish & Optimization",
+        "priority": "high",
+        "tasks": [
+          "Refine block locking precision (snap to grid)",
+          "Optimize collision detection (reduce unnecessary checks)",
+          "Balance scoring and progression",
+          "Add save/load for high scores (localStorage, top 5)",
+          "Performance optimization (target 60fps)",
+          "Add favicon and app icon (assets/image/Icon.png)",
+          "Polish game over screen (stats summary + confetti on high score)"
+        ],
+        "notes": [
+          "Aim for 5-10 minute play sessions per credit.",
+          "Monitor with Phaser's FPS counter during development.",
+          "Game over: responsive panel, 3-column stats (Level/Clears/Best Combo), gold border + confetti on new high score.",
+          "Icon: favicon + apple-touch-icon in index.html head."
+        ]
+      },
+      {
+        "phase": "Phase 9: Responsive Mobile & Desktop Layout",
+        "priority": "high",
+        "tasks": [
+          "Implement dual-mode layout: portrait for mobile, landscape for desktop",
+          "Use Phaser Scale.RESIZE with dynamic canvas size",
+          "Adaptive HUD: portrait (top bar + power-up bar below grid), landscape (left panel + right panel)",
+          "Dynamic cell size based on viewport dimensions",
+          "Sprite scaling for block textures on smaller screens",
+          "Orientation-change handling for menus and tutorial"
+        ],
+        "notes": [
+          "Portrait: top bar [Next|Score|Level|Hint], grid full-width (margin 8px), power-up bar below grid aligned to grid width.",
+          "Landscape: left panel (hint + power-ups vertical, centered), grid center, right panel (score/level/lines/next/speed).",
+          "Portrait removes LINES, SPEED, NEXT LVL from display (not actionable on mobile).",
+          "CSS #game-container uses position:fixed 100vw/100vh with radial gradient background.",
+          "MainMenu and Tutorial restart on orientation change. GameScene preserves state.",
+          "Safe area: portrait top 20px, bottom 60px. Landscape panels aligned to grid height."
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "name": "Milestone 1: Basic Falling Blocks",
+        "description": "Blocks fall, move left/right, lock to grid.",
+        "trigger": "End of Phase 2"
+      },
+      {
+        "name": "Milestone 2: Functional Fraction Math",
+        "description": "Blocks correctly add fractions and clear on integers.",
+        "trigger": "End of Phase 4"
+      },
+      {
+        "name": "Milestone 3: Complete Gameplay Loop",
+        "description": "Levels, scoring, and win/lose conditions working.",
+        "trigger": "End of Phase 6"
+      },
+      {
+        "name": "Milestone 4: Polished Prototype",
+        "description": "All core systems complete with placeholder art.",
+        "trigger": "End of Phase 8"
+      },
+      {
+        "name": "Milestone 5: Asset-Integrated Release",
+        "description": "Custom audio assets swapped in, UI modernized, gameplay balanced. (Completed)"
+      },
+      {
+        "name": "Milestone 6: Responsive Fullscreen Release",
+        "description": "Portrait mobile + landscape desktop dual-mode layout implemented. (Completed)"
+      },
+      {
+        "name": "Milestone 7: Gameplay Depth Update",
+        "description": "Combo timer, power-ups, wildcard blocks, bonus events, achievements, column lock, smart fraction spawning, progress bars. (Completed)"
+      }
+    ],
+    "assetIntegration": {
+      "blockVisuals": {
+        "current": "65x65px procedural colored blocks with pie charts and text overlays + wildcard ★ block",
+        "replaceWith": "High-quality sprite sheets showing fraction pie charts",
+        "location": "Modify createBlock()/spawnBlock() and PreloadScene generator functions"
+      },
+      "mergeEffects": {
+        "current": "Orange/white particle emitter + camera shake + combo text + bonus event overlay",
+        "replaceWith": "Custom particle animations + sound effects",
+        "location": "checkMerge(), mergeEffect(), showComboEffect() functions"
+      },
+      "backgroundUI": {
+        "current": "Solid color backgrounds + basic rects + progress bars",
+        "replaceWith": "Themed backgrounds + styled UI panels",
+        "location": "Preload scene asset loading + UI creation functions"
+      },
+      "audio": {
+        "current": "7 Custom SFX files (Move, Drop, Clear, Error, LevelUp, GameOver, BGM)",
+        "replaceWith": "Implemented via assets/audio directory",
+        "location": "Sound initialization in Preload scene, played in Game/MainMenu"
+      },
+      "fontText": {
+        "current": "Default browser font",
+        "replaceWith": "Custom web font for consistent styling",
+        "location": "CSS in index.html + Phaser text style objects"
+      }
+    },
+    "shortcuts": [
+      {
+        "key": "ArrowLeft",
+        "action": "move_block_left",
+        "description": "Moves the active falling block one unit to the left."
+      },
+      {
+        "key": "ArrowRight",
+        "action": "move_block_right",
+        "description": "Moves the active falling block one unit to the right."
+      },
+      {
+        "key": "ArrowDown",
+        "action": "soft_drop",
+        "description": "Increases the falling speed of the active block for faster placement."
+      },
+      {
+        "key": "Touch (mobile)",
+        "action": "gesture_controls",
+        "description": "Tap left/right side to move; swipe left/right to move; swipe down to drop."
+      },
+      {
+        "key": "Space",
+        "action": "hint",
+        "description": "Uses a hint (3 per level, resets on level up) to suggest the best column."
+      },
+      {
+        "key": "1",
+        "action": "use_hammer",
+        "description": "Uses Hammer power-up to destroy the highest block on the grid."
+      },
+      {
+        "key": "2",
+        "action": "use_freeze",
+        "description": "Uses Freeze power-up to pause gravity for 5 seconds."
+      },
+      {
+        "key": "3",
+        "action": "use_shuffle",
+        "description": "Uses Shuffle power-up to randomize all fraction values on the grid."
+      },
+      {
+        "key": "4",
+        "action": "use_sniper",
+        "description": "Uses Sniper power-up to make the next block complement the best stack."
+      },
+      {
+        "key": "q",
+        "action": "quit",
+        "description": "Exits the current gameplay session and returns to the main menu."
+      },
+      {
+        "key": "p",
+        "action": "pause",
+        "description": "Pauses/unpauses the game."
+      }
+    ]
+  }
+}

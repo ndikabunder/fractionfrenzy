@@ -1,0 +1,72 @@
+/* ============================
+   Fraction Frenzy — Global Styles
+   ============================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050510;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: #050510;
+}
+
+#game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, #0f0a2a 0%, #050510 70%);
+}
+
+#game-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Loading spinner fallback */
+#game-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 3px solid rgba(255, 102, 0, 0.15);
+    border-top-color: #ff6600;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Canvas sits above the spinner, fully covering it */
+#game-container canvas {
+    position: relative;
+    z-index: 1;
+}
+
+/* itch.io iframe safe-area: ensure no body margin/padding pushes canvas */
+html, body, #game-container {
+    margin: 0;
+    padding: 0;
+}

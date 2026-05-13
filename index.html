@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fraction Frenzy — A puzzle game where you merge fraction blocks to form whole numbers. Test your math skills!">
+    <title>Fraction Frenzy — Puzzle Game</title>
+    <link rel="icon" type="image/png" href="assets/image/Icon.png">
+    <link rel="apple-touch-icon" href="assets/image/Icon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+
+    <!-- Game Utilities -->
+    <script src="js/Fraction.js"></script>
+    <script src="js/managers/GridManager.js"></script>
+    <script src="js/managers/LevelManager.js"></script>
+
+    <!-- Scenes -->
+    <script src="js/scenes/BootScene.js"></script>
+    <script src="js/scenes/PreloadScene.js"></script>
+    <script src="js/scenes/MainMenuScene.js"></script>
+    <script src="js/scenes/TutorialScene.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+
+    <!-- Game Config & Init -->
+    <script src="js/main.js"></script>
+</body>
+</html>
